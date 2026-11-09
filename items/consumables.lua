@@ -564,13 +564,13 @@ SMODS.Consumable {
 	set = 'togaitem',
 	atlas = "TOGAJokersBeOS",
 	pos = {x = 1, y = 0},
-	cost = 1,
+	cost = 4,
 	config = { extra = { ghchips = 10, canuse = true } },
 	loc_vars = function(self, info_queue, card)
 		return { vars = { SMODS.signed(card.ability.extra.ghchips), card.ability.extra.canuse } }
 	end,
-	in_pool = function()
-		return false
+	in_pool = function(self, args)
+		return true
 	end,
 	can_use = function(self, card)
 		if not card.ability.extra.canuse then return false end
@@ -634,6 +634,9 @@ SMODS.Consumable {
 	end,
 	keep_on_use = function(self, card)
 		return true
+	end,
+	select_card = function(card, pack)
+		return 'consumeables', true
 	end,
 	pixel_size = { w = 56, h = 95 },
 	can_stack = false,

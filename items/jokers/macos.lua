@@ -15,7 +15,7 @@ table.insert(macj, {
 	cost = 7,
 	blueprint_compat = true,
 	calculate = function(self, card, context)
-		if context.individual and context.cardarea == G.hand and context.other_card and not context.repetition and not context.repetition_only and not context.end_of_round then
+		if context.individual and context.cardarea == G.hand and context.other_card and context.other_card:is_suit('Clubs') and not context.repetition and not context.repetition_only and not context.end_of_round then
 			return { xmult = card.ability.extra.hxmult > 1 and card.ability.extra.hxmult or 1 }
 		end
 	end,

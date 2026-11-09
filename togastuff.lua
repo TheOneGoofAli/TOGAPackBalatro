@@ -466,6 +466,7 @@ SMODS.ConsumableType({
 	key = "togaitem",
 	primary_colour = HEX('5f0000'),
 	secondary_colour = HEX('5f0000'),
+	shop_rate = 0.25,
 })
 
 G.FUNCS.toga_quack = function(card)
