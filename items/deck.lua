@@ -231,6 +231,11 @@ SMODS.Back{
 	pos = { x = 0, y = 2 },
 	atlas = "TOGADeckBack",
 	unlocked = true,
+	config = { vouchers = { 'v_toga_metainf' } },
+	loc_vars = function(self, info_queue, center)
+		info_queue[#info_queue + 1] = G.P_CENTERS.v_toga_metainf
+		return { vars = { localize { type = 'name_text', key = self.config.vouchers[1], set = 'Voucher' } } }
+	end,
 	apply = function(self, back)
 		G.E_MANAGER:add_event(Event({
 			func = function()
@@ -327,9 +332,10 @@ SMODS.Back{
 	pos = { x = 5, y = 2 },
 	atlas = "TOGADeckBack",
 	unlocked = true,
-	config = {ante_scaling = 2, joker_slot = -2, hand_size = 1},
+	config = {ante_scaling = 2, joker_slot = -2, hand_size = 1, vouchers = { 'v_toga_metainf' }},
 	loc_vars = function(self, info_queue, center)
-		return { vars = { self.config.ante_scaling, self.config.joker_slot, self.config.hand_size } }
+		info_queue[#info_queue + 1] = G.P_CENTERS.v_toga_metainf
+		return { vars = { self.config.ante_scaling, self.config.joker_slot, self.config.hand_size, localize { type = 'name_text', key = self.config.vouchers[1], set = 'Voucher' } } }
 	end,
 	apply = function(self, back)
 		G.E_MANAGER:add_event(Event({

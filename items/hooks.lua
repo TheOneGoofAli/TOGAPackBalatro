@@ -10,7 +10,7 @@ function SMODS.poll_seal(args)
 	if not togabalatro.config.ShowPower and resultseal ~= nil and (resultseal == 'toga_sealseal' or resultseal == 'toga_urlseal') then
 		repeat
 			iter = iter + 1
-			smodssealref(args)
+			resultseal = smodssealref(args)
 		until (resultseal ~= 'toga_sealseal' and resultseal ~= 'toga_urlseal') or iter > iterlimit
 		
 		if (resultseal == 'toga_sealseal' or resultseal == 'toga_urlseal') then resultseal = nil end
@@ -673,7 +673,7 @@ end
 local ismin, ismax = false, false
 local loveupdref = love.update
 local qeval, notifyrestart = togabalatro.config.EnableQE, false
-local bmpcurval, notifyitemreinit = togabalatro.config.BMPAllItems, false
+local mpcurval, notifyitemreinit = togabalatro.config.MPAllItems, false
 local kingcdival, notifykingcdi = togabalatro.config.KingCDIDeck, false
 local wtfdeckval, notifywtfdeck = togabalatro.config.WTFDeck, false
 local tcval = togabalatro.config.TitleScreenCard
@@ -707,10 +707,10 @@ function love.update(dt)
 			togabalatro.systemchanges({ source = 'qe', uifunc = togabalatro.needrestartqeui })
 		end
 		
-		if togabalatro.config.BMPAllItems ~= bmpcurval and not notifyitemreinit then
+		if togabalatro.config.MPAllItems ~= mpcurval and not notifyitemreinit then
 			notifyitemreinit = true
 			togabalatro.config.mpnotice = nil
-			togabalatro.systemchanges({ source = 'bmp', uifunc = togabalatro.needrestartbmpui })
+			togabalatro.systemchanges({ source = 'mp', uifunc = togabalatro.needrestartmpui })
 		end
 		
 		if togabalatro.config.KingCDIDeck ~= kingcdival and not notifykingcdi then
@@ -752,9 +752,9 @@ function Game:main_menu(ctx)
 		}))
 	end
 	-- Balatro Multiplayer warning.
-	if togabalatro.checkbmp() then
+	if togabalatro.checkmp() then
 		G.E_MANAGER:add_event(Event({
-			func = function() togabalatro.bmpnote() return true end
+			func = function() togabalatro.mpnote() return true end
 		}))
 	end
 	-- Qualatro note.
@@ -807,7 +807,7 @@ function get_straight(hand, min_length, skip, wrap)
 	local ret = getstraightref(hand, min_length, skip, wrap)
 	if next(ret) then return ret end
 
-	return togabalatro.wishstonestraightcalc(hand, min_length, skip, wrap) or togabalatro.hypertermstraightcalc(hand) or {}
+	return togabalatro.wishstonestraightcalc(hand, min_length, skip, wrap) or togabalatro.hypertermstraightcalc(hand, min_length, skip, wrap) or {}
 end
 
 sendInfoMessage("Hooking SMODS.four_fingers...", "TOGAPack")

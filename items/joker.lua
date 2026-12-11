@@ -383,7 +383,6 @@ table.insert(jokers, {
 	attributes = { 'hand_type', 'shop' }
 })
 
--- Something involving Perishable Jokers.
 table.insert(jokers, {
 	key = 'systemrestore',
 	config = { extra = { odds = 4 } },
@@ -2696,10 +2695,9 @@ table.insert(jokers, {
 
 table.insert(jokers, {
 	key = 'choccymilk',
-	config = { extra = { chancemult = 3 } },
 	loc_vars = function(self, info_queue, card)
 		info_queue[#info_queue + 1] = G.P_CENTERS.m_toga_chocolate
-		return { vars = { card.ability.extra.chancemult } }
+		return { key = togabalatro.stjcheck() and self.key.."_stj" or self.key }
 	end,
 	unlocked = true,
 	enhancement_gate = 'm_toga_chocolate',
@@ -3906,15 +3904,15 @@ if Talisman then
 	})
 end
 
--- Balatro Multiplayer exclusions.
-togabalatro.bmpexclude = {
+-- Multiplayer exclusions.
+togabalatro.mpexclude = {
 	['monitor'] = true, ['chrome'] = true, ['firefox'] = true, ['jimboplus'] = true, ['gamecontrollers'] = true,
 	['nonebattery'] = true, ['cpu'] = true, ['pcmcia'] = true, ['pso2ironwill'] = true,
 	['drivespace'] = true, ['wscript'] = true, ['winamp'] = true, ['drwatson'] = true
 }
 
 -- Absolute exclusions.
-togabalatro.bmpbreakingitems = {
+togabalatro.mpbreakingitems = {
 	['pso2ironwill'] = true, ['drivespace'] = true, ['wscript'] = true,
 }
 
@@ -3922,8 +3920,8 @@ togabalatro.bmpbreakingitems = {
 local intjkrname = "j_toga_"
 togabalatro.canjokerload = function(key)
 	if type(key) ~= 'string' then return false end
-	if togabalatro.checkbmp() and (togabalatro.bmpexclude[key] or (togabalatro.bmpbreakingitems[key] and not togabalatro.config.BMPAllItems)) then
-		if togabalatro.config.DoMoreLogging then sendInfoMessage("Skipping loading of "..intjkrname..key.." due to presence of Balatro Multiplayer.", "TOGAPack") end
+	if togabalatro.checkmp() and (togabalatro.mpexclude[key] or (togabalatro.mpbreakingitems[key] and not togabalatro.config.MPAllItems)) then
+		if togabalatro.config.DoMoreLogging then sendInfoMessage("Skipping loading of "..intjkrname..key.." due to presence of a Multiplayer mod.", "TOGAPack") end
 		return false
 	end
 	return true

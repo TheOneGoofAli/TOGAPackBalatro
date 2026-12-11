@@ -9,6 +9,9 @@ SMODS.Blind{
 	dollars = 6,
 	mult = 2.8,
 	boss = { min = 4 },
+	in_pool = function(self, args)
+		return togabalatro.config.SpawnTOGABoss
+	end,
 	loc_vars = function(self)
 		return { vars = { -self.vars.reducedhandsel } }
 	end,
@@ -48,8 +51,8 @@ SMODS.Blind{
 	dollars = 6,
 	mult = 14.4,
 	boss = { min = 3.11, showdown = true },
-	in_pool = function(self)
-		return G.GAME.dialupmodem or false
+	in_pool = function(self, args)
+		return togabalatro.config.SpawnTOGABoss and G.GAME.dialupmodem or false
 	end,
 	loc_vars = function(self)
 		return { vars = { self.vars.increasehandsel } }
@@ -107,6 +110,9 @@ SMODS.Blind{
 	dollars = 8,
 	mult = 2,
 	boss = { min = 3 },
+	in_pool = function(self, args)
+		return togabalatro.config.SpawnTOGABoss
+	end,
     calculate = function(self, blind, context)
         if not blind.disabled then
 			if context.before and context.scoring_name == G.GAME.current_round.most_played_poker_hand then
@@ -129,6 +135,9 @@ SMODS.Blind{
 	dollars = 6,
 	mult = 2,
 	boss = { min = 3 },
+	in_pool = function(self, args)
+		return togabalatro.config.SpawnTOGABoss
+	end,
 	loc_vars = function(self)
 		return { vars = { self.vars.multamtred } }
 	end,
@@ -154,6 +163,9 @@ SMODS.Blind{
 	dollars = 6,
 	mult = 2,
 	boss = { min = 3 },
+	in_pool = function(self, args)
+		return togabalatro.config.SpawnTOGABoss
+	end,
 	loc_vars = function(self)
 		return { vars = { self.vars.chipamtred } }
 	end,
@@ -178,6 +190,9 @@ SMODS.Blind{
 	dollars = 5,
 	mult = 2,
 	boss = { min = 3 },
+	in_pool = function(self, args)
+		return togabalatro.config.SpawnTOGABoss
+	end,
 	press_play = function(self)
 		if G.hand.cards then
 			G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.2, func = function()
@@ -201,9 +216,11 @@ SMODS.Blind{
 	mult = 2,
 	boss = { min = 4 },
 	in_pool = function(self)
-		if G.GAME and G.GAME.round_resets and G.GAME.round_resets.ante and (tonumber(to_number(G.GAME.round_resets.ante)) or 0) >= 4 then
-			for k, v in pairs(G.playing_cards) do
-				if SMODS.has_no_rank(v) then return true end
+		if togabalatro.config.SpawnTOGABoss then
+			if G.GAME and G.GAME.round_resets and G.GAME.round_resets.ante and (tonumber(to_number(G.GAME.round_resets.ante)) or 0) >= 4 then
+				for k, v in pairs(G.playing_cards) do
+					if SMODS.has_no_rank(v) then return true end
+				end
 			end
 		end
 		return false
@@ -225,19 +242,19 @@ SMODS.Blind{
 	dollars = 6,
 	mult = 2,
 	boss = { min = 5 },
-	debuff_hand = function(self, cards, hand, handname, check)
-		local currank, same = 0, false
-		for _, c in ipairs(cards) do
-			if not SMODS.has_no_rank(c) then
-				currank = c:get_id()
-				for k, v in ipairs(cards) do
-					if v ~= c and v:get_id() == currank then same = true end
+	in_pool = function(self, args)
+		return togabalatro.config.SpawnTOGABoss
+	end,
+	calculate = function(self, blind, context)
+		if not blind.disabled then
+			if context.before and context.full_hand and next(context.full_hand) then
+				for k, v in ipairs(context.full_hand) do
+					v:set_seal()
 				end
 			end
 		end
-		return same
 	end,
-	attributes = { 'rank' }
+	attributes = { 'seals', 'modify_card' }
 }
 
 SMODS.Blind{
@@ -248,6 +265,9 @@ SMODS.Blind{
 	dollars = 6,
 	mult = 2,
 	boss = { min = 2 },
+	in_pool = function(self, args)
+		return togabalatro.config.SpawnTOGABoss
+	end,
 	debuff_hand = function(self, cards, hand, handname, check)
 		if cards and #cards == 3 then return false end
 		for k, v in ipairs(cards or {}) do

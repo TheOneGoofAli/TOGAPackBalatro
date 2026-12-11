@@ -18,6 +18,7 @@ return {
 	["DoCrashSFX"] = true,
 	["UseNerfed"] = false,
 	["ShowPower"] = true,
+	["SpawnTOGABoss"] = true,
 	["WindowSFXUse"] = true,
 	["WindowSFXTheme"] = 13,
 	["BonusLoadScreen"] = false,

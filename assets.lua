@@ -395,3 +395,29 @@ SMODS.UndiscoveredSprite({
 	atlas = "TOGAItemUndiscovered",
 	pos = { x = 0, y = 0 }
 })
+
+-- Make a copy of some local SMODS functions.
+togabalatro.smodstxt = togabalatro.smodstxt or {}
+function togabalatro.smodstxt.wrapText(text, maxChars)
+    local wrappedText = ""
+    local currentLineLength = 0
+
+    for word in text:gmatch("%S+") do
+        if currentLineLength + #word <= maxChars then
+            wrappedText = wrappedText .. word .. ' '
+            currentLineLength = currentLineLength + #word + 1
+        else
+            wrappedText = wrappedText .. '\n' .. word .. ' '
+            currentLineLength = #word + 1
+        end
+    end
+
+    return wrappedText
+end
+
+function togabalatro.smodstxt.concatAuthors(authors)
+    if type(authors) == "table" then
+        return table.concat(authors, ", ")
+    end
+    return authors or localize('b_unknown')
+end

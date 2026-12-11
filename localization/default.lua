@@ -6,8 +6,9 @@ return {
 			TOGAPack = {
 				name = "TOGA's Stuff",
 				text = {
-					"Personal timewaster project with a few {C:dark_edition}references{} here and there.",
-					"{C:inactive,s:0.9,E:1}Another what-if that became an actual thing...{}"
+					"Personal timewaster project with",
+					"some {C:dark_edition}references{} here and there.",
+					"{C:inactive,s:0.9}Another what-if that became an actual thing...{}"
 				}
 			}
 		},
@@ -73,7 +74,8 @@ return {
 				name = "Alloyer's Deck",
 				text = {
 					"Start with a",
-					"{C:attention}guaranteed{} {C:spectral,T:c_toga_alloyer}Alloy{}"
+					"{C:attention}guaranteed{} {C:spectral,T:c_toga_alloyer}Alloy{}",
+					"and {C:attention}#1#{}",
 				}
 			},
 			b_toga_drunkdeck = {
@@ -180,7 +182,8 @@ return {
 				text = {
 					"Starting deck consists",
 					"of {C:attention,button:toga_showminerals,E:1}Mineral cards{}",
-					"Start with a {C:attention,T:c_toga_furnace}Smeltery{}",
+					"Start with {C:attention,T:c_toga_furnace}Smeltery{}",
+					"and {C:attention}#4#{}",
 					"{C:attention}+#3#{} hand size, {C:red}#2#{} {C:attention}Joker{} slots",
 					"{C:red}X#1#{} base Blind size",
 				}
@@ -259,8 +262,8 @@ return {
 			bl_toga_stamp = {
 				name = "The Stamp",
 				text = {
-					"Hand must not contain",
-					"repeating ranks"
+					"Played cards lose",
+					"their seals"
 				}
 			},
 			bl_toga_login = {
@@ -485,11 +488,13 @@ return {
 				name = 'Clippit',
 				text = {
 					{
-						"Rescore all {C:attention}held in hand{}",
-						"card abilities {C:attention}#1#{} time(s).",
+						"Scoring of {C:attention}held in hand{}",
+						"card abilities is done",
+						"{C:attention}#1#{} more time(s)",
 					},
 					{
-						"{C:inactive,s:0.8}It looks like you're trying to naneinf.{}",
+						"{C:inactive,s:0.8}It looks like you're{}",
+						"{C:inactive,s:0.8}trying to naneinf.{}",
 						"{C:inactive,s:0.8}Would you like help?{}"
 					}
 				}
@@ -497,8 +502,9 @@ return {
 			j_toga_clippit_stj = {
 				name = 'Clippit',
 				text = {
-					"Rescore all {C:attention}held in hand{}",
-					"card abilities {C:attention}#1#{} time(s).",
+					"Scoring of {C:attention}held in hand{}",
+					"card abilities is done",
+					"{C:attention}#1#{} more time(s)",
 				}
 			},
 			j_toga_asterism = {
@@ -1429,8 +1435,21 @@ return {
 			j_toga_choccymilk = {
 				name = "Chocolate Milk",
 				text = {
+					{
+						"{C:attention}Chocolate Cards{} in the deck",
+						"give {X:attention,C:white}X0.2{} of their {C:chips}Chips{} value",
+					},
+					{
+						"{C:attention}Chocolate Cards{} resist {C:red}debuffs{}",
+					},
+				},
+			},
+			j_toga_choccymilk_stj = {
+				name = "Chocolate Milk",
+				text = {
 					"{C:attention}Chocolate Cards{} in the deck",
 					"give {X:attention,C:white}X0.2{} of their {C:chips}Chips{} value",
+					"{C:attention}Chocolate Cards{} resist {C:red}debuffs{}",
 				},
 			},
 			j_toga_sonicthehedgehog = {
@@ -2565,6 +2584,20 @@ return {
 					"to give {C:attention}1%{} of their {C:chips}Chips{} as {X:mult,C:white}XMult{}",
 				},
 			},
+			v_toga_metainf = {
+				name = "META-INF",
+				text = {
+					"{C:attention}Mineral Cards{} can appear naturally",
+					"{C:inactive,s:0.8}Hold Left SHIFT and click on this card{}",
+					"{C:inactive,s:0.8}to show the Mineral pool.{}"
+				},
+			},
+			v_toga_metainf_alt = {
+				name = "META-INF",
+				text = {
+					"{C:attention}Mineral Cards{} can appear naturally",
+				},
+			},
 		},
 		Stake = {
 			stake_toga_togateal = {
@@ -3123,6 +3156,7 @@ return {
 			toga_chips = "Chips",
 			toga_mult = "Mult",
 			toga_megabyte = "MB",
+			b_author_by = "by",
 			toga_rosenclick = "*click*",
 			toga_rosennice = "Nice.",
 			toga_pluscard = "+1 Card",
@@ -3184,8 +3218,9 @@ return {
 			toga_jokeactive = "'Joke' items:",
 			toga_usenerfedver = "Items above use nerfed versions",
 			toga_strongstate = "'Mainline' items:",
-			toga_bmploadall = "BMP: load all items anyway",
+			toga_mploadall = "MP: load all items anyway*",
 			toga_aaaaaasfxlose = "AAAAAAA Deck: play sound on Game Over",
+			toga_spawntogaboss = "Allow Boss Blinds of this mod to naturally appear",
 			toga_verboselog = "Enable extra logs - [INFO]",
 			toga_extraverboselog = "Increase log verbosity - [DEBUG]",
 			toga_extraverboselogwarn = "Warning: including [DEBUG] messages may lag your game!",
@@ -3349,8 +3384,8 @@ return {
 			toga_needrestartqe = {
 				"Mod Config Change", "You must restart Balatro before changes to the", "quantum enhancement deck will take effect.", "", "Do you want to restart Balatro now?"
 			},
-			toga_needrestartbmp = {
-				"Mod Config Change", "You must restart Balatro before changes to loading of", "enabled/disabled items with BMP in mind can take effect.", "", "Do you want to restart Balatro now?"
+			toga_needrestartmp = {
+				"Mod Config Change", "You must restart Balatro before changes to loading of", "enabled/disabled items can take effect.", "", "Do you want to restart Balatro now?"
 			},
 			toga_needrestartkingcdi = {
 				"Mod Config Change", "You must restart Balatro before changes to the", "Harkinian Deck will take effect.", "", "Do you want to restart Balatro now?"
@@ -3376,16 +3411,16 @@ return {
 			toga_resetcfgerror = {
 				"ERROR", "An unknown error has occured whilst writing to config file.", "Exit Balatro and delete the TOGAPack.jkr file manually."
 			},
-			toga_bmpnormal = {
-				"Balatro Multiplayer detected", "Because TOGA's Stuff has not been tested with Balatro Multiplayer,", "you may experience unexpected crashes with specific items.",
+			toga_mpnormal = {
+				"A Multiplayer mod was detected", "Because TOGA's Stuff has not been directly tested with Multiplayer", "in mind, you may experience unexpected crashes with specific items.",
 				"In addition, some items of this mod were omitted from loading."
 			},
-			toga_bmpallitems = {
-				"Balatro Multiplayer detected", "Because TOGA's Stuff has not been tested with Balatro Multiplayer, you may", "experience unexpected crashes with specific items. Per config, items that",
-				"would be usually omitted from loading are loaded regardless, potentially", "causing desynchronizations and/or unfair advantages.",
+			toga_mpallitems = {
+				"A Multiplayer mod was detected", "Because TOGA's Stuff has not been directly tested with Multiplayer in mind,", "you may experience unexpected crashes with specific items. Per config, items",
+				"that would be usually omitted from loading are loaded regardless, potentially", "causing desynchronizations and/or unfair advantages.",
 				"Have fun, but don't try to cheat, will you?"
 			},
-			toga_bmplobbywarn = {
+			toga_mplobbywarn = {
 				"Lobby Warning", "Please be careful when changing settings", "of the mod whilst in a lobby.",
 			},
 			toga_stjnote = {

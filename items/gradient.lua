@@ -16,3 +16,8 @@ SMODS.Gradient({
 	key = 'jkrgradient',
 	colours = { G.C.RARITY[1], G.C.RARITY[2], G.C.RARITY[3], G.C.RARITY[4] }
 })
+
+SMODS.Gradient({
+	key = 'togagradient',
+	colours = { HEX('fd9712'), HEX('10e0d9') }
+})

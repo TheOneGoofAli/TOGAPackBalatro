@@ -103,7 +103,7 @@ SMODS.Consumable {
 	cost = 5,
 	config = { extra = { odds = 3 } },
 	loc_vars = function(self, info_queue, card)
-		info_queue[#info_queue + 1] = G.P_CENTERS.m_stone
+		if not card.togamodarea then info_queue[#info_queue + 1] = G.P_CENTERS.m_stone end
 		return { key = card.togamodarea and self.key..'_modinfo' or self.key, vars = { SMODS.get_probability_vars(card or self, 1, (card.ability.extra or self.config.extra).odds) }}
 	end,
 	in_pool = function()

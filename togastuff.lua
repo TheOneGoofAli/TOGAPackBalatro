@@ -25,7 +25,7 @@ togabalatro.debug_info = {
 	Logging = togabalatro.config.DoMoreLogging and togabalatro.config.DoEvenMoreLogging and "Full" or togabalatro.config.DoMoreLogging and "Normal" or false,
 	KingCDIDeck = togabalatro.config.KingCDIDeck,
 	WITDeck = togabalatro.config.WTFDeck,
-	BMPForceAllItems = BMP and togabalatro.config.BMPAllItems or nil,
+	MPForceAllItems = (WAR or MP) and togabalatro.config.MPAllItems or false,
 	SlayTheJokersCompat = SMODS.Mods['SlayTheJokers'] and SMODS.Mods['SlayTheJokers'].can_load or nil
 }
 
@@ -269,7 +269,10 @@ togabalatro.setmenucardsfunc = function()
 				func = function()
 					for _, c in pairs(G.title_top and G.title_top.cards or {}) do
 						if c and c.config and c.config.center and c.config.center.key and c.config.center.key == 'j_toga_win95' then
-							c.click = function() if MP and MP.LOBBY and MP.LOBBY.code then G.FUNCS.toga_bmplobby() else G.FUNCS.openModUI_TOGAPack() end end
+							c.click = function()
+								local islobby = (WAR or MP or {}).LOBBY
+								if islobby then G.FUNCS.toga_mplobby() else G.FUNCS.openModUI_TOGAPack() end
+							end
 							break
 						end
 					end
@@ -509,12 +512,11 @@ end
 togabalatro.updatecollectionitems = function()
 	for _, t in ipairs{G.P_CENTERS, G.P_TAGS, G.P_SEALS} do
 		for k, v in pairs(t) do
-			if (v.original_mod or {}).id == 'TOGAPack' and not v.remainhidden then
-				if v.jokeitem then
-					if togabalatro.config.JokeJokersActive then v.no_collection = nil else v.no_collection = true end
-				end
-				if v.poweritem then
-					if togabalatro.config.ShowPower then v.no_collection = nil else v.no_collection = true end
+			if (v.original_mod or {}).id == 'TOGAPack' then
+				if not v.remainhidden and ((not togabalatro.config.JokeJokersActive and v.jokeitem) or (not togabalatro.config.ShowPower and v.poweritem)) then
+					v.no_collection = true
+				else
+					v.no_collection = nil
 				end
 			end
 		end
@@ -611,8 +613,10 @@ togabalatro.round = function(num, dplaces)
 	return math.floor(num * m + 0.5) / m
 end
 
-togabalatro.checkbmp = function()
-	return next(SMODS.find_mod('Multiplayer')) or next(SMODS.find_mod('MultiplayerExperimental')) or MP and MP.BOOT_MOD_ID or false
+togabalatro.checkmp = function()
+	for k, v in ipairs({ 'War', 'Multiplayer', 'MultiplayerExperimental' }) do
+		if next(SMODS.find_mod(v)) then return v end
+	end
 end
 
 togabalatro.checksiiva = function()
@@ -1142,10 +1146,10 @@ togabalatro.wishstonestraightcalc = function(hand, min_length, skip, wrap)
 	end
 end
 
-togabalatro.hypertermstraightcalc = function(hand)
+togabalatro.hypertermstraightcalc = function(hand, min_length, skip, wrap)
 	if next(SMODS.find_card('j_toga_hyperterminal')) then
-		local ret = SMODS.PokerHandParts._2.func(hand) or {}
-		if next(ret) and #ret >= 2 then return ret end
+		local ret = SMODS.PokerHandParts._all_pairs.func(hand) or {}
+		if ret[1] and next(ret[1]) and #ret[1] >= 4 then return ret end
 	end
 end
 
@@ -1198,7 +1202,7 @@ togabalatro.purplebunnycalc = function(hand, parts, flushcalc)
 			if flushcalc and next(parts._flush) then
 				return { SMODS.merge_lists({ cards }, parts._flush) }
 			elseif not flushcalc then
-				return cards
+				return { cards }
 			end
 		end
 	end
@@ -1224,7 +1228,7 @@ end
 togabalatro.postloadinit = function()
 	togabalatro.updatecollectionitems()
 	if overflowcheck and Overflow and type(Overflow.blacklist) == 'table' then
-		for k, v in pairs({'c_toga_selfpropelledbomb', 'c_toga_alloyer', 'c_toga_inbox', 'c_toga_miningprospect', 'c_toga_furnace'}) do
+		for k, v in pairs({'c_toga_selfpropelledbomb', 'c_toga_alloyer', 'c_toga_inbox', 'c_toga_miningprospect', 'c_toga_furnace', 'c_toga_glteapot'}) do
 			if not Overflow.blacklist[v] then Overflow.blacklist[v] = true end
 		end
 	end
@@ -1255,6 +1259,8 @@ togabalatro.titlescreencheck = function()
 end
 
 togabalatro.hahaone = 1
+togabalatro.xpborder = HEX('003399ff')
+togabalatro.xpmain = HEX('4e6fd6ff')
 
 -- I've not done such loading since making Windows for SRB2, but as the content is split off from this main file, gotta do it!
 -- This loads the actual content...

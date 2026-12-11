@@ -50,6 +50,9 @@ SMODS.Enhancement{
 			return { chips = card:get_chip_bonus()*0.2 }
 		end
 	end,
+	in_pool = function()
+		return true
+	end,
 	weight = 5,
 	get_weight = function(self)
 		return self.weight
@@ -68,9 +71,12 @@ SMODS.Enhancement{
 	loc_vars = function(self, info_queue, card)
 		return { vars = { card.ability.h_chips } }
 	end,
+	in_pool = function()
+		return G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	end,
 	weight = 4,
 	get_weight = function(self)
-		return self.weight
+		return self.weight * (G.GAME.toga_mineralrate or 1)
 	end,
 	attributes = { 'chips' }
 }
@@ -86,9 +92,12 @@ SMODS.Enhancement{
 	calculate = function(self, card, context)
 		if context.repetition then return { repetitions = card.ability.toga_retriggers } end
 	end,
+	in_pool = function()
+		return G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	end,
 	weight = 5,
 	get_weight = function(self)
-		return self.weight
+		return self.weight * (G.GAME.toga_mineralrate or 1)
 	end,
 	attributes = { 'retrigger' }
 }
@@ -101,9 +110,12 @@ SMODS.Enhancement{
 	loc_vars = function(self, info_queue, card)
 		return { vars = { card.ability.x_mult } }
 	end,
+	in_pool = function()
+		return G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	end,
 	weight = 5,
 	get_weight = function(self)
-		return self.weight
+		return self.weight * (G.GAME.toga_mineralrate or 1)
 	end,
 	attributes = { 'xmult' }
 }
@@ -116,9 +128,12 @@ SMODS.Enhancement{
 	loc_vars = function(self, info_queue, card)
 		return { vars = { card.ability.h_x_chips } }
 	end,
+	in_pool = function()
+		return G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	end,
 	weight = 8,
 	get_weight = function(self)
-		return self.weight
+		return self.weight * (G.GAME.toga_mineralrate or 1)
 	end,
 	attributes = { 'xchips' }
 }
@@ -128,9 +143,12 @@ SMODS.Enhancement{
 	atlas = "TOGAEnhancements",
 	pos = { x = 6, y = 0 },
 	always_scores = true,
+	in_pool = function()
+		return G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	end,
 	weight = 8,
 	get_weight = function(self)
-		return self.weight
+		return self.weight * (G.GAME.toga_mineralrate or 1)
 	end,
 	attributes = { 'passive' }
 }
@@ -143,9 +161,12 @@ SMODS.Enhancement{
 	loc_vars = function(self, info_queue, card)
 		return { vars = { card.ability.x_chips } }
 	end,
+	in_pool = function()
+		return G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	end,
 	weight = 5,
 	get_weight = function(self)
-		return self.weight
+		return self.weight * (G.GAME.toga_mineralrate or 1)
 	end,
 	attributes = { 'xchips' }
 }
@@ -154,9 +175,12 @@ SMODS.Enhancement{
 	key = 'redstone',
 	atlas = "TOGAEnhancements",
 	pos = { x = 0, y = 1 },
+	in_pool = function()
+		return G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	end,
 	weight = 3,
 	get_weight = function(self)
-		return self.weight
+		return self.weight * (G.GAME.toga_mineralrate or 1)
 	end,
 	attributes = { 'draw_card' }
 }
@@ -165,9 +189,12 @@ SMODS.Enhancement{
 	key = 'nickel',
 	atlas = "TOGAEnhancements",
 	pos = { x = 2, y = 1 },
+	in_pool = function()
+		return G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	end,
 	weight = 5,
 	get_weight = function(self)
-		return self.weight
+		return self.weight * (G.GAME.toga_mineralrate or 1)
 	end,
 	attributes = { 'prevent_debuff' }
 }
@@ -179,9 +206,12 @@ SMODS.Enhancement{
 	no_rank = true,
 	replace_base_card = false,
 	shatters = true,
+	in_pool = function()
+		return G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	end,
 	weight = 3,
 	get_weight = function(self)
-		return self.weight
+		return self.weight * (G.GAME.toga_mineralrate or 1)
 	end,
 	attributes = { 'rank' }
 }
@@ -197,9 +227,12 @@ SMODS.Enhancement{
 		end
 	end,
 	never_scores = true,
+	in_pool = function()
+		return G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	end,
 	weight = 4,
 	get_weight = function(self)
-		return self.weight
+		return self.weight * (G.GAME.toga_mineralrate or 1)
 	end,
 	attributes = { 'passive' }
 }
@@ -212,9 +245,12 @@ SMODS.Enhancement{
 	loc_vars = function(self, info_queue, card)
 		return { vars = { SMODS.signed(card.ability.toga_gmult) } }
 	end,
+	in_pool = function()
+		return G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	end,
 	weight = 5,
 	get_weight = function(self)
-		return self.weight
+		return self.weight * (G.GAME.toga_mineralrate or 1)
 	end,
 	attributes = { 'modify_card', 'on_destroy' }
 }
@@ -229,9 +265,12 @@ SMODS.Enhancement{
 			info_queue[#info_queue + 1] = {key = "toga_otherworldlycard", set = 'Other', vars = { SMODS.get_probability_vars(card or self, 1, (card.ability or self.config).owodds) } }
 		end
 	end,
+	in_pool = function()
+		return G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	end,
 	weight = 3,
 	get_weight = function(self)
-		return self.weight
+		return self.weight * (G.GAME.toga_mineralrate or 1)
 	end,
 	attributes = { 'chance', 'hand_level' }
 }
@@ -253,9 +292,12 @@ SMODS.Enhancement{
 			if cards > 0 then return { mult = card.ability.toga_hmult*cards } end
 		end
 	end,
+	in_pool = function()
+		return G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	end,
 	weight = 3,
 	get_weight = function(self)
-		return self.weight
+		return self.weight * (G.GAME.toga_mineralrate or 1)
 	end,
 	attributes = { 'mult', 'position' }
 }
@@ -282,9 +324,12 @@ SMODS.Enhancement{
 			if stones > 0 then return { chips = card.ability.toga_stonechips*stones } end
 		end
 	end,
+	in_pool = function()
+		return G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	end,
 	weight = 3,
 	get_weight = function(self)
-		return self.weight
+		return self.weight * (G.GAME.toga_mineralrate or 1)
 	end,
 	attributes = { 'chips', 'enhancement', 'full_deck' }
 }

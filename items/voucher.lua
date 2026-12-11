@@ -122,7 +122,7 @@ SMODS.Voucher{
 		info_queue[#info_queue + 1] = {key = "toga_scales2", set = 'Other'}
 		info_queue[#info_queue + 1] = {key = "toga_scales3", set = 'Other'}
 	end,
-	requires = {'v_toga_ninjarope'},
+	requires = {'v_toga_wormsninjarope'},
 	redeem = function(self, card)
 		-- do the sound!
 		play_sound('toga_scalesofjustice')
@@ -401,4 +401,26 @@ SMODS.Voucher{
 	pixel_size = { w = 71, h = 79 },
 	poweritem = true,
 	attributes = { 'chipoperatormod', 'multoperatormod', 'chance' }
+}
+
+SMODS.Voucher{
+	key = 'metainf',
+	pos = { x = 8, y = 0 },
+	atlas = 'TOGAConsumablesVoucher',
+	unlocked = true,
+	cost = 10,
+	rarity = 3,
+	config = { rarity = 3 },
+	loc_vars = function(self, info_queue, card)
+		return { key = card and card.fake_card and self.key .. "_alt" or self.key }
+	end,
+	redeem = function(self, card)
+		G.GAME.toga_mineralrate = math.max(G.GAME.toga_mineralrate or 0, 1)
+		if togabalatro.config.DoMoreLogging then sendInfoMessage("Stone Cards now have a unique rank for rest of run.", "TOGAPack") end
+	end,
+	in_pool = function()
+		return togabalatro.config.ShowPower and (G.GAME.toga_mineralrate or 0) == 0
+	end,
+	shiftinfoclick = "toga_showminerals",
+	attributes = { 'enhancements' }
 }

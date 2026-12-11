@@ -48,9 +48,9 @@ function G.FUNCS.toga_mancrash()
 	}))
 end
 
-function G.FUNCS.toga_bmplobby(e)
+function G.FUNCS.toga_mplobby(e)
 	G.E_MANAGER:add_event(Event({
-		func = function() togabalatro.bmplobby() return true end
+		func = function() togabalatro.mplobby() return true end
 	}))
 end
 
@@ -111,6 +111,8 @@ SMODS.Keybind({
 			togabalatro.mmm = love.keyboard.isDown('1') and 'canyon' or love.keyboard.isDown('2') and 'clouds' or love.keyboard.isDown('3') and 'flourish' or love.keyboard.isDown('4') and 'onestop'
 						   or love.keyboard.isDown('5') and 'passport' or love.keyboard.isDown('6') and 'town' or love.keyboard.isDown('7') and 'titlexp' or togabalatro.mmm
 		end
+		
+		if togabalatro.mmm and togabalatro.mmm == 'titlexp' then togabalatro.splashxp() end
 		
 		check_for_unlock({ type = 'mmm_toga' })
 	end
@@ -248,32 +250,32 @@ function togabalatro.needrestartqeui()
 	}}
 end
 
-function G.FUNCS.toga_enableallitemsBMP(e)
-	togabalatro.config.BMPAllItems = true
+function G.FUNCS.toga_enableallitemsMP(e)
+	togabalatro.config.MPAllItems = true
 	G.FUNCS.exit_overlay_menu(e)
 end
 
-function G.FUNCS.toga_disableallitemsBMP(e)
-	togabalatro.config.BMPAllItems = nil
+function G.FUNCS.toga_disableallitemsMP(e)
+	togabalatro.config.MPAllItems = nil
 	G.FUNCS.exit_overlay_menu(e)
 end
 
-function togabalatro.bmpnoteui_normal()
-	local bmpntxt = G.localization.misc.ui_strings.toga_bmpnormal
+function togabalatro.mpnoteui_normal()
+	local mpntxt = G.localization.misc.ui_strings.toga_mpnormal
 	play_sound('toga_dingy', 1, 0.8)
-	return { n = G.UIT.ROOT, config = { align = "cm", colour = clr, padding = 32.01, r = 0.1, minw = 5, id = 'toga_bmpnote'}, nodes = {
+	return { n = G.UIT.ROOT, config = { align = "cm", colour = clr, padding = 32.01, r = 0.1, minw = 5, id = 'toga_mpnote'}, nodes = {
 		{n = G.UIT.C, config = { align = "cl", outline = 1, outline_colour = HEX('C3C3C3'), colour = G.C.UI.BACKGROUND_INACTIVE, padding = 0.035 }, nodes = {
 			{n = G.UIT.R, config = {align = "cl", colour = HEX('000082'), minw = 5}, nodes = {
 				{n = G.UIT.C, config = { align = "cl", padding = 0.1 }, nodes = {
-					{n = G.UIT.T, config = { text = bmpntxt[1], scale = 0.5, colour = G.C.UI.TEXT_LIGHT }},
+					{n = G.UIT.T, config = { text = mpntxt[1], scale = 0.5, colour = G.C.UI.TEXT_LIGHT }},
 				}},
 			}},
 			{n = G.UIT.R, config = { align = "cl", minw = 5 }, nodes = {
 				{n = G.UIT.C, config = { align = "tl", padding = 0.05 }, nodes = {
-					{n = G.UIT.O, config = { w = 1, h = 1, object = togabalatro.getModIcon('Multiplayer') } },
+					{n = G.UIT.O, config = { w = 1, h = 1, object = togabalatro.getModIcon(togabalatro.checkmp()) } },
 				}},
 				{n = G.UIT.C, config = { align = "cl", padding = -0.05}, nodes = {
-					buildDescriptionNodes(bmpntxt)
+					buildDescriptionNodes(mpntxt)
 				}},
 			}},
 			{n = G.UIT.R, config = {align = "cm", colour = HEX('c0c0c0'), padding = 0.15}, nodes = {
@@ -281,29 +283,29 @@ function togabalatro.bmpnoteui_normal()
 					UIBox_button({label = { localize('toga_ok') }, button = "exit_overlay_menu", minw = 2, minh = 0.65, colour = HEX('555555')})
 				}},
 				{n = G.UIT.C, config = { align = "cm" }, nodes = {
-					UIBox_button({label = { localize('toga_loaddisitems') }, button = "toga_enableallitemsBMP", minw = 4.6, minh = 0.65, colour = HEX('555555')})
+					UIBox_button({label = { localize('toga_loaddisitems') }, button = "toga_enableallitemsMP", minw = 4.6, minh = 0.65, colour = HEX('555555')})
 				}},
 			}},
 		}},
 	}}
 end
 
-function togabalatro.bmpnoteui_allitems()
-	local bmpatxt = G.localization.misc.ui_strings.toga_bmpallitems
+function togabalatro.mpnoteui_allitems()
+	local mpatxt = G.localization.misc.ui_strings.toga_mpallitems
 	play_sound('toga_dingy', 1, 0.8)
-	return { n = G.UIT.ROOT, config = { align = "cm", colour = clr, padding = 32.01, r = 0.1, minw = 5, id = 'toga_bmpnote_alt'}, nodes = {
+	return { n = G.UIT.ROOT, config = { align = "cm", colour = clr, padding = 32.01, r = 0.1, minw = 5, id = 'toga_mpnote_alt'}, nodes = {
 		{n = G.UIT.C, config = { align = "cl", outline = 1, outline_colour = HEX('C3C3C3'), colour = G.C.UI.BACKGROUND_INACTIVE, padding = 0.035 }, nodes = {
 			{n = G.UIT.R, config = {align = "cl", colour = HEX('000082'), minw = 5}, nodes = {
 				{n = G.UIT.C, config = { align = "cl", padding = 0.1 }, nodes = {
-					{n = G.UIT.T, config = { text = bmpatxt[1], scale = 0.5, colour = G.C.UI.TEXT_LIGHT }},
+					{n = G.UIT.T, config = { text = mpatxt[1], scale = 0.5, colour = G.C.UI.TEXT_LIGHT }},
 				}},
 			}},
 			{n = G.UIT.R, config = { align = "cl", minw = 5 }, nodes = {
 				{n = G.UIT.C, config = { align = "tl", padding = 0.05 }, nodes = {
-					{n = G.UIT.O, config = { w = 1, h = 1, object = togabalatro.getModIcon('Multiplayer') } },
+					{n = G.UIT.O, config = { w = 1, h = 1, object = togabalatro.getModIcon(next(SMODS.find_mod('War')) and 'War' or 'Multiplayer') } },
 				}},
 				{n = G.UIT.C, config = { align = "cl", padding = -0.05}, nodes = {
-					buildDescriptionNodes(bmpatxt)
+					buildDescriptionNodes(mpatxt)
 				}},
 			}},
 			{n = G.UIT.R, config = {align = "cm", colour = HEX('c0c0c0'), padding = 0.15}, nodes = {
@@ -311,21 +313,21 @@ function togabalatro.bmpnoteui_allitems()
 					UIBox_button({label = { localize('toga_ok') }, button = "exit_overlay_menu", minw = 2, minh = 0.65, colour = HEX('555555')})
 				}},
 				{n = G.UIT.C, config = { align = "cm" }, nodes = {
-					UIBox_button({label = { localize('toga_unloaddisitems') }, button = "toga_disableallitemsBMP", minw = 6, minh = 0.65, colour = HEX('555555')})
+					UIBox_button({label = { localize('toga_unloaddisitems') }, button = "toga_disableallitemsMP", minw = 6, minh = 0.65, colour = HEX('555555')})
 				}},
 			}},
 		}},
 	}}
 end
 
-function togabalatro.needrestartbmpui()
-	local bmprtxt = G.localization.misc.ui_strings.toga_needrestartbmp
+function togabalatro.needrestartmpui()
+	local mprtxt = G.localization.misc.ui_strings.toga_needrestartmp
 	play_sound('toga_chord', 1, 0.5)
-	return { n = G.UIT.ROOT, config = { align = "cm", colour = clr, padding = 32.01, r = 0.1, minw = 5, id = 'toga_needrestartbmp'}, nodes = {
+	return { n = G.UIT.ROOT, config = { align = "cm", colour = clr, padding = 32.01, r = 0.1, minw = 5, id = 'toga_needrestartmp'}, nodes = {
 		{n = G.UIT.C, config = { align = "cl", outline = 1, outline_colour = HEX('C3C3C3'), colour = G.C.UI.BACKGROUND_INACTIVE, padding = 0.035 }, nodes = {
 			{n = G.UIT.R, config = {align = "cl", colour = HEX('000082'), minw = 5}, nodes = {
 				{n = G.UIT.C, config = { align = "cl", padding = 0.1 }, nodes = {
-					{n = G.UIT.T, config = { text = bmprtxt[1], scale = 0.5, colour = G.C.UI.TEXT_LIGHT }},
+					{n = G.UIT.T, config = { text = mprtxt[1], scale = 0.5, colour = G.C.UI.TEXT_LIGHT }},
 				}},
 			}},
 			{n = G.UIT.R, config = { align = "cl", minw = 5 }, nodes = {
@@ -333,7 +335,7 @@ function togabalatro.needrestartbmpui()
 					{n = G.UIT.O, config = { w = 1, h = 1, object = Sprite(36, 36, 36, 36, G.ASSET_ATLAS['toga_TOGAMoreIcons'], { x = 6, y = 0 }) } },
 				}},
 				{n = G.UIT.C, config = { align = "cl", padding = -0.05}, nodes = {
-					buildDescriptionNodes(bmprtxt)
+					buildDescriptionNodes(mprtxt)
 				}},
 			}},
 			{n = G.UIT.R, config = {align = "cm", colour = HEX('c0c0c0'), padding = 0.15}, nodes = {
@@ -348,14 +350,14 @@ function togabalatro.needrestartbmpui()
 	}}
 end
 
-function togabalatro.bmplobbywarn()
-	local bmpltxt = G.localization.misc.ui_strings.toga_bmplobbywarn
+function togabalatro.mplobbywarn()
+	local mpltxt = G.localization.misc.ui_strings.toga_mplobbywarn
 	play_sound('toga_chord', 1, 0.5)
-	return { n = G.UIT.ROOT, config = { align = "cm", colour = clr, padding = 32.01, r = 0.1, minw = 5, id = 'toga_bmplobbywarn'}, nodes = {
+	return { n = G.UIT.ROOT, config = { align = "cm", colour = clr, padding = 32.01, r = 0.1, minw = 5, id = 'toga_mplobbywarn'}, nodes = {
 		{n = G.UIT.C, config = { align = "cl", outline = 1, outline_colour = HEX('C3C3C3'), colour = G.C.UI.BACKGROUND_INACTIVE, padding = 0.035 }, nodes = {
 			{n = G.UIT.R, config = {align = "cl", colour = HEX('000082'), minw = 5}, nodes = {
 				{n = G.UIT.C, config = { align = "cl", padding = 0.1 }, nodes = {
-					{n = G.UIT.T, config = { text = bmpltxt[1], scale = 0.5, colour = G.C.UI.TEXT_LIGHT }},
+					{n = G.UIT.T, config = { text = mpltxt[1], scale = 0.5, colour = G.C.UI.TEXT_LIGHT }},
 				}},
 			}},
 			{n = G.UIT.R, config = { align = "cl", minw = 5 }, nodes = {
@@ -363,7 +365,7 @@ function togabalatro.bmplobbywarn()
 					{n = G.UIT.O, config = { w = 1, h = 1, object = togabalatro.getModIcon('Multiplayer') } },
 				}},
 				{n = G.UIT.C, config = { align = "cl", padding = -0.05}, nodes = {
-					buildDescriptionNodes(bmpltxt)
+					buildDescriptionNodes(mpltxt)
 				}},
 			}},
 			{n = G.UIT.R, config = {align = "cm", colour = HEX('c0c0c0'), padding = 0.15}, nodes = {
@@ -864,12 +866,12 @@ function togabalatro.albavirusnoted()
 	end
 end
 
-function togabalatro.bmpnote()
+function togabalatro.mpnote()
 	if not togabalatro.config.mpnotice then
 		togabalatro.config.mpnotice = true
 		G.SETTINGS.paused = true
 		G.FUNCS.overlay_menu({
-			definition = togabalatro.config.BMPAllItems and togabalatro.bmpnoteui_allitems() or togabalatro.bmpnoteui_normal(),
+			definition = togabalatro.config.MPAllItems and togabalatro.mpnoteui_allitems() or togabalatro.mpnoteui_normal(),
 			config = {
 				align = "cm",
 				offset = {x = 0, y = 0},
@@ -881,10 +883,10 @@ function togabalatro.bmpnote()
 	end
 end
 
-function togabalatro.bmplobby()
+function togabalatro.mplobby()
 	G.SETTINGS.paused = true
 	G.FUNCS.overlay_menu({
-		definition = togabalatro.bmplobbywarn(),
+		definition = togabalatro.mplobbywarn(),
 		config = {
 			align = "cm",
 			offset = {x = 0, y = 0},
@@ -1048,4 +1050,21 @@ function G.FUNCS.toga_showminerals()
 			hide_single_page = true,
 		}),
 	})
+end
+
+function togabalatro.splashxp()
+	if togabalatro.config.UseCustomMMMusic and G.STAGE == G.STAGES.MAIN_MENU and togabalatro.mmm and togabalatro.mmm == 'titlexp' then
+		local splash_args = {mid_flash = 0}
+		G.SPLASH_BACK:define_draw_steps({{
+			shader = 'splash',
+			send = {
+				{name = 'time', ref_table = G.TIMERS, ref_value = 'REAL_SHADER'},
+				{name = 'vort_speed', val = -0.06},
+				{name = 'colour_1', ref_table = togabalatro, ref_value = 'xpborder'},
+				{name = 'colour_2', ref_table = togabalatro, ref_value = 'xpmain'},
+				{name = 'mid_flash', ref_table = splash_args, ref_value = 'mid_flash'},
+				{name = 'vort_offset', val = 0},
+			}
+		}})
+	end
 end

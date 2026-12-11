@@ -1,11 +1,39 @@
-togabalatro.custom_ui = function(modNodes)
-	local lv = togabalatro.description_loc_vars() or {}
+local wrapText = togabalatro.smodstxt.wrapText
+local concatAuthors = togabalatro.smodstxt.concatAuthors
+
+togabalatro.custom_ui = function(modNodes)	
+	local mod = togabalatro
+	modNodes = modNodes or {}
+	
+	-- clean slate.
+	EMPTY(modNodes)
+	
+	local scale = 0.75
+	local maxCharsPerLine = 50
+
+	local wrappedDescription = wrapText(mod.description or '', maxCharsPerLine)
+
+	local authors = concatAuthors(mod.author)
+	local descNodes = {}
+	
+	if (G.localization.descriptions.Mod or {})[mod.id] then
+		descNodes[#descNodes + 1] = {}
+		local loc_vars = mod.description_loc_vars and mod:description_loc_vars() or {}
+		localize { type = 'descriptions', key = loc_vars.key or mod.id, set = 'Mod', nodes = descNodes[#descNodes], vars = loc_vars.vars, scale = loc_vars.scale, text_colour = loc_vars.text_colour, shadow = loc_vars.shadow }
+		descNodes[#descNodes] = desc_from_rows(descNodes[#descNodes])
+		descNodes[#descNodes].config.colour = loc_vars.background_colour or descNodes[#descNodes].config.colour
+	end
+	
+	if G.toga_card_area then G.toga_card_area:remove() end
+	
 	G.toga_card_area = CardArea(
 		G.ROOM.T.x + 0.2 * G.ROOM.T.w / 2, G.ROOM.T.h, 6.9 * G.CARD_W, 0.95 * G.CARD_H,
 		{ card_limit = 7, type = 'title', highlight_limit = 0, collection = true }
 	)
 	
-	for i, key in ipairs({ 'j_toga_win95', 'j_toga_tomscott', 'j_toga_franziska', 'j_toga_bonusducks', 'c_toga_miningprospect', 'c_toga_furnace', 'c_toga_alloyer' }) do
+	local cards = { 'j_toga_win95', 'j_toga_tomscott', 'j_toga_franziska', 'j_toga_bonusducks', 'c_toga_miningprospect', 'c_toga_furnace', 'c_toga_alloyer' }
+	
+	for i, key in ipairs(cards) do
 		local c = Card(G.toga_card_area.T.x + G.toga_card_area.T.w / 2, G.toga_card_area.T.y, G.CARD_W, G.CARD_H, G.P_CARDS.empty, G.P_CENTERS[key], {bypass_discovery_center = true, bypass_discovery_ui = true})
 		c.togamodarea = true
 		c.no_ui = true
@@ -16,26 +44,86 @@ togabalatro.custom_ui = function(modNodes)
 		G.toga_card_area:emplace(c)
 	end
 	
-	modNodes[#modNodes+1] = {
-		n = G.UIT.R,
+	for k, v in pairs(G.toga_card_area.cards or {}) do
+		v.states.drag.can = false
+		v.states.release_on.can = false
+	end
+	
+	local cui = {
+		n = G.UIT.C,
+		config = { align = "cm", r = 0.1, emboss = 0.1, outline = 1, padding = 0.07, outline_colour = (mod.ui_config or {}).author_outline_colour, colour = (mod.ui_config or {}).author_bg_colour },
+		nodes = {
+			{n = G.UIT.R, config = {align = "cm"}, nodes = {
+				{n = G.UIT.R, config = {align = "cm", padding = 0.2}, nodes = {
+					{n = G.UIT.R, config = {align = "cm"}, nodes = {
+						{n = G.UIT.O, config = {
+							object = DynaText({
+								string = {localize{ type = 'name_text', key = togabalatro.id, set = 'Mod' }},
+								colours = {G.ARGS.LOC_COLOURS.toga_togagradient or G.C.ORANGE},
+								shadow = true,
+								float = true,
+								spacing = 2,
+								rotate = true,
+								scale = 1.75,
+								maxw = 6.25
+							})
+						}},
+					}},
+					{n = G.UIT.R, config = {align = "cm"}, nodes = {
+						{
+							n = G.UIT.T,
+							config = {
+								text = localize('b_author_by') .. " ",
+								shadow = true,
+								scale = scale * 0.65,
+							}
+						},
+						{
+							n = G.UIT.T,
+							config = {
+								text = authors,
+								shadow = true,
+								scale = scale * 0.65,
+								colour = G.C.ORANGE,
+							}
+						},
+					}},
+				}},
+			}},
+		}
+	}
+	
+	local cui2 = {
+		n = G.UIT.C,
 		config = { align = "cm", padding = 0.35, no_fill = true },
 		nodes = {
 			{ n = G.UIT.O, config = { object = G.toga_card_area } }
 		}
 	}
 	
-	for k, v in pairs(G.toga_card_area.cards or {}) do
-		v.states.drag.can = false
-		v.states.release_on.can = false
-	end
-	
-	if math.random(1, 10) == 5 then
-		table.insert(modNodes, #modNodes+1, {n = G.UIT.R, config = {r = 0.1, align = "cm", padding = 0.1}, nodes = {
-			{n = G.UIT.C, config = { align = "cm", padding = 0.05 }, nodes = {
-				{n = G.UIT.O, config = { w = 1, h = 1, object = AnimatedSprite(0, 0, 1, 1, G.ANIMATION_ATLAS['toga_TOGAFunny'], { x = 0, y = 0 }) } },
+	local fui = {
+		n = G.UIT.C,
+		config = { align = "cm" },
+		nodes = {
+			{n = G.UIT.R, config = { align = "cm", padding = 0.1 }, nodes = {
+				{n = G.UIT.C, config = { align = "cm" }, nodes = {
+					cui,
+				}},
+				{n = G.UIT.C, config = { align = "cm", padding = 0.2 }, nodes = {}},
+				{n = G.UIT.C, config = { align = "cm" }, nodes = descNodes},
+				math.random(1, 10) == 5 and {n = G.UIT.C, config = {r = 0.1, align = "cm", padding = 0.1}, nodes = {
+					{n = G.UIT.C, config = { align = "cm", padding = 0.05 }, nodes = {
+						{n = G.UIT.O, config = { w = 1, h = 1, object = AnimatedSprite(0, 0, 1, 1, G.ANIMATION_ATLAS['toga_TOGAFunny'], { x = 0, y = 0 }) } },
+					}},
+				}} or nil,
 			}},
-		}})
-	end
+			{n = G.UIT.R, config = { align = "cm" }, nodes = {
+				cui2,
+			}},
+		}
+	}
+
+	table.insert(modNodes, fui)
 end
 
 togabalatro.description_loc_vars = function(self)
@@ -302,20 +390,30 @@ togabalatro.itemoptions_tab = function()
 				{n = G.UIT.T, config = { text = localize('toga_aaaaaasfxlose'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT }},
 			}},
 		}},
-		{n = G.UIT.R, config = {align = "cm", padding = 0}, nodes = {
-			{n = G.UIT.C, config = { align = "cm", padding = 0 }, nodes = {
-				{n = G.UIT.T, config = { text = localize('toga_jokeactive'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT, tooltip = { title = localize('toga_description'), text = {localize('toga_desc_jokeitems')} } }},
+		{n = G.UIT.R, config = {align = "cl", padding = 0}, nodes = {
+			{n = G.UIT.C, config = { align = "cl", padding = -0.25 }, nodes = {
+				create_toggle{ col = true, label = "", scale = 0.85, w = 0.15, shadow = true, ref_table = togabalatro.config, ref_value = "SpawnTOGABoss" },
 			}},
-			{n = G.UIT.C, config = { align = "cm", padding = 0 }, nodes = {
-				create_option_cycle({w = 1.8, colour = HEX('808080'), scale = 0.85, options = {localize('toga_itemon'), localize('toga_itemoff')}, opt_callback = 'togabalatro_jokeitems', current_option = togabalatro.config.JokeJokersActive and 1 or 2}),
+			{n = G.UIT.C, config = { align = "cl", padding = 0.2 }, nodes = {
+				{n = G.UIT.T, config = { text = localize('toga_spawntogaboss'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT }},
 			}},
 		}},
 		{n = G.UIT.R, config = {align = "cm", padding = 0}, nodes = {
-			{n = G.UIT.C, config = { align = "cm", padding = 0 }, nodes = {
-				{n = G.UIT.T, config = { text = localize('toga_strongstate'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT, tooltip = { title = localize('toga_description'), text = {localize('toga_desc_poweritems')} } }},
+			{n = G.UIT.C, config = {align = "cm", padding = 0.1}, nodes = {
+				{n = G.UIT.C, config = { align = "cm", padding = 0 }, nodes = {
+					{n = G.UIT.T, config = { text = localize('toga_strongstate'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT, tooltip = { title = localize('toga_description'), text = {localize('toga_desc_poweritems')} } }},
+				}},
+				{n = G.UIT.C, config = { align = "cm", padding = 0 }, nodes = {
+					create_option_cycle({w = 1.8, colour = HEX('808080'), scale = 0.85, options = {localize('toga_itemon'), localize('toga_itemoff')}, opt_callback = 'togabalatro_poweritems', current_option = togabalatro.config.ShowPower and 1 or 2}),
+				}},
 			}},
-			{n = G.UIT.C, config = { align = "cm", padding = 0 }, nodes = {
-				create_option_cycle({w = 1.8, colour = HEX('808080'), scale = 0.85, options = {localize('toga_itemon'), localize('toga_itemoff')}, opt_callback = 'togabalatro_poweritems', current_option = togabalatro.config.ShowPower and 1 or 2}),
+			{n = G.UIT.C, config = {align = "cm", padding = 0.1}, nodes = {
+				{n = G.UIT.C, config = { align = "cm", padding = 0 }, nodes = {
+					{n = G.UIT.T, config = { text = localize('toga_jokeactive'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT, tooltip = { title = localize('toga_description'), text = {localize('toga_desc_jokeitems')} } }},
+				}},
+				{n = G.UIT.C, config = { align = "cm", padding = 0 }, nodes = {
+					create_option_cycle({w = 1.8, colour = HEX('808080'), scale = 0.85, options = {localize('toga_itemon'), localize('toga_itemoff')}, opt_callback = 'togabalatro_jokeitems', current_option = togabalatro.config.JokeJokersActive and 1 or 2}),
+				}},
 			}},
 		}},
 		{n = G.UIT.R, config = {align = "cl", padding = 0.15}, nodes = {
@@ -345,12 +443,12 @@ togabalatro.itemoptions_tab = function()
 				{n = G.UIT.T, config = { text = localize('toga_wtfdecktoggle'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT }},
 			}},
 		}},
-		togabalatro.checkbmp() and {n = G.UIT.R, config = {align = "cl", padding = 0}, nodes = {
+		togabalatro.checkmp() and {n = G.UIT.R, config = {align = "cl", padding = 0}, nodes = {
 			{n = G.UIT.C, config = { align = "cl", padding = -0.25 }, nodes = {
-				create_toggle{ col = true, label = "", scale = 0.85, w = 0.15, shadow = true, ref_table = togabalatro.config, ref_value = "BMPAllItems" },
+				create_toggle{ col = true, label = "", scale = 0.85, w = 0.15, shadow = true, ref_table = togabalatro.config, ref_value = "MPAllItems" },
 			}},
 			{n = G.UIT.C, config = { align = "cl", padding = 0.2 }, nodes = {
-				{n = G.UIT.T, config = { text = localize('toga_bmploadall'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT }},
+				{n = G.UIT.T, config = { text = localize('toga_mploadall'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT }},
 			}},
 		}} or nil,
 		{n = G.UIT.R, config = {align = "cr", padding = 0}, nodes = {
@@ -371,4 +469,4 @@ togabalatro.extra_tabs = function()
 	}
 end
 
-togabalatro.ui_config = { colour = HEX('4f4f4f'), tab_button_colour = HEX('e77938'), back_colour = HEX('a8a8a8'), bg_colour = HEX('0080809f') }
+togabalatro.ui_config = { colour = HEX('4f4f4f'), tab_button_colour = HEX('e77938'), back_colour = HEX('a8a8a8'), bg_colour = HEX('0080809f'), author_colour = HEX('fd9712ff') }
