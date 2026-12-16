@@ -1137,3 +1137,31 @@ function Controller:key_press_update(key, dt)
 	if key == "escape" and G.STATE == G.STATES.SPLASH and G.OVERLAY_MENU and (G.OVERLAY_MENU:get_UIE_by_ID('toga_moderror') or G.OVERLAY_MENU:get_UIE_by_ID('toga_consentprompt')) then return end
 	return joykeypressupdref(self, key, dt)
 end
+
+sendInfoMessage("Hooking get_current_pool...", "TOGAPack")
+local gcpref = get_current_pool
+local togagcp = false
+function get_current_pool(_type, _rarity, _legendary, _append)
+	if togagcp then return gcpref(_type, _rarity, _legendary, _append) end
+	
+	local pool, pool_key = gcpref(_type, _rarity, _legendary, _append)
+	togagcp = true
+	
+	if _type == 'Joker' and not _legendary then
+		local rarity = (_legendary and 4) or (type(_rarity) == "number" and ((_rarity > 0.95 and 3) or (_rarity > 0.7 and 2) or 1)) or _rarity
+		rarity = ({Common = 1, Uncommon = 2, Rare = 3, Legendary = 4})[_rarity] or rarity
+		local iscommon, isuncommon = rarity == 1 or rarity == "Common" or rarity == SMODS.Rarities['Common'], rarity == 2 or rarity == "Uncommon" or rarity == SMODS.Rarities['Uncommon']
+		local mmc = next(SMODS.find_card('j_toga_mmc')) and (iscommon or isuncommon)
+		if mmc then
+			local origpool = SMODS.shallow_copy(pool)
+			local extrapool = gcpref(_type, iscommon and "Uncommon" or "Common", _legendary, _append)
+			for k, v in ipairs(extrapool) do
+				table.insert(origpool, v)
+			end
+			pool = origpool
+		end
+	end
+	
+	togagcp = false
+	return pool, pool_key
+end
