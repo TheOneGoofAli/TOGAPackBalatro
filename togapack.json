@@ -7,11 +7,11 @@
 	"main_file": "togastuff.lua",
 	"priority": 2,
 	"badge_colour": "fd9712",
-	"version": "1.154.10",
+	"version": "1.154.11",
 	"icon_path": "togaicon.png",
 	"icon_width": 34,
 	"icon_fps": 3,
-	"dependencies": ["Steamodded (>=26.829.0*~)"],
+	"dependencies": ["Steamodded (>=26.1223.0*~)"],
 	"conflicts": ["Talisman (<<2.6.0*~)"],
 	"allow_redistribution": true
 }

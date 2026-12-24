@@ -169,9 +169,7 @@ FLUFF.Colour({
 		for i = 1, card.ability.val do
 			G.E_MANAGER:add_event(Event({
 				func = (function()
-					add_tag(Tag(tag_type))
-					play_sound('generic1', 0.9 + math.random()*0.1, 0.8)
-					play_sound('holo1', 1.2 + math.random()*0.1, 0.4)
+					SMODS.create_tag({ key = tag_type })
 					return true
 					end)
 				}))
@@ -213,9 +211,7 @@ FLUFF.Colour({
 		for i = 1, card.ability.val do
 			G.E_MANAGER:add_event(Event({
 				func = (function()
-					add_tag(Tag(tag_type))
-					play_sound('generic1', 0.9 + math.random()*0.1, 0.8)
-					play_sound('holo1', 1.2 + math.random()*0.1, 0.4)
+					SMODS.create_tag({ key = tag_type })
 					return true
 					end)
 				}))
@@ -257,9 +253,7 @@ FLUFF.Colour({
 		for i = 1, card.ability.val do
 			G.E_MANAGER:add_event(Event({
 				func = (function()
-					add_tag(Tag(tag_type))
-					play_sound('generic1', 0.9 + math.random()*0.1, 0.8)
-					play_sound('holo1', 1.2 + math.random()*0.1, 0.4)
+					SMODS.create_tag({ key = tag_type })
 					return true
 					end)
 				}))
@@ -301,9 +295,7 @@ FLUFF.Colour({
 		for i = 1, card.ability.val do
 			G.E_MANAGER:add_event(Event({
 				func = (function()
-					add_tag(Tag(tag_type))
-					play_sound('generic1', 0.9 + math.random()*0.1, 0.8)
-					play_sound('holo1', 1.2 + math.random()*0.1, 0.4)
+					SMODS.create_tag({ key = tag_type })
 					return true
 					end)
 				}))

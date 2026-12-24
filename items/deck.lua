@@ -119,9 +119,7 @@ SMODS.Back{
 		G.E_MANAGER:add_event(Event({
 			func = function()
 				if G.playing_cards then
-					add_tag(Tag('tag_coupon'))
-					play_sound('generic1', 0.9 + math.random()*0.1, 0.8)
-					play_sound('holo1', 0.4, 1)
+					SMODS.create_tag({ key = 'tag_coupon' })
 					return true
 				end
 			end,
@@ -452,9 +450,7 @@ if togabalatro.config.WTFDeck then
 			G.E_MANAGER:add_event(Event({
 				func = function()
 					if G.playing_cards then
-						add_tag(Tag('tag_coupon'))
-						play_sound('generic1', 0.9 + math.random()*0.1, 0.8)
-						play_sound('holo1', 0.4, 1)
+						SMODS.create_tag({ key = 'tag_coupon' })
 						return true
 					end
 				end,

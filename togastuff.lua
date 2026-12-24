@@ -25,7 +25,7 @@ togabalatro.debug_info = {
 	Logging = togabalatro.config.DoMoreLogging and togabalatro.config.DoEvenMoreLogging and "Full" or togabalatro.config.DoMoreLogging and "Normal" or false,
 	KingCDIDeck = togabalatro.config.KingCDIDeck,
 	WITDeck = togabalatro.config.WTFDeck,
-	MPForceAllItems = (WAR or MP) and togabalatro.config.MPAllItems or false,
+	MPForceAllItems = (WAR or MP) and togabalatro.config.MPAllItems or nil,
 	SlayTheJokersCompat = SMODS.Mods['SlayTheJokers'] and SMODS.Mods['SlayTheJokers'].can_load or nil
 }
 
@@ -201,9 +201,13 @@ end
 
 togabalatro.mancrash = function()
 	G.E_MANAGER:add_event(Event({
+		trigger = "before",
+		blockable = false,
 		func = function() check_for_unlock({ type = 'manualcrash_toga' }) return true end
 	}))
 	G.E_MANAGER:add_event(Event({
+		trigger = "after",
+		delay = 0.2,
 		func = function() error('Manually initiated crash.', 0) return true end
 	}))
 end
@@ -509,14 +513,20 @@ G.FUNCS.togabalatro_poweritems = function(args)
 	G.FUNCS.openModUI_TOGAPack()
 end
 
+togabalatro.hidecollection = function(self)
+	if self.remainhidden then return true end
+	if self.jokeitem and not togabalatro.config.JokeJokersActive then return true end
+	if self.poweritem and not togabalatro.config.ShowPower then return true end
+	
+	return false
+end
+
 togabalatro.updatecollectionitems = function()
 	for _, t in ipairs{G.P_CENTERS, G.P_TAGS, G.P_SEALS} do
 		for k, v in pairs(t) do
 			if (v.original_mod or {}).id == 'TOGAPack' then
-				if not v.remainhidden and ((not togabalatro.config.JokeJokersActive and v.jokeitem) or (not togabalatro.config.ShowPower and v.poweritem)) then
-					v.no_collection = true
-				else
-					v.no_collection = nil
+				if type(v.no_collection) ~= 'function' and v.no_collection ~= togabalatro.hidecollection then
+					v.no_collection = togabalatro.hidecollection
 				end
 			end
 		end
@@ -1009,13 +1019,17 @@ togabalatro.eorproc = function(area, card, context, i)
 			SMODS.calculate_effect(eff, eff.card)
 			percent = percent + 0.08
 		end
-
+		
 		context.playing_card_end_of_round = true
 		local effects = {eval_card(card, context)}
 		SMODS.calculate_quantum_enhancements(card, effects, context)
 
 		context.playing_card_end_of_round = nil
-		context.individual = true
+		if context.debuffed_calculation then
+			context.debuffed_individual = true
+		else
+			context.individual = true
+		end
 		context.other_card = card
 
 		SMODS.calculate_card_areas('jokers', context, effects, { main_scoring = true })
@@ -1024,13 +1038,19 @@ togabalatro.eorproc = function(area, card, context, i)
 		local flags = SMODS.trigger_effects(effects, card)
 
 		context.individual = nil
-		context.repetition = true
+		context.debuffed_individual = nil
+		if context.debuffed_calculation then
+			context.debuffed_repetition = true
+		else
+			context.repetition = true
+		end
 		context.card_effects = effects
 		if reps[j] == 1 then
 			SMODS.calculate_repetitions(card, context, reps)
 		end
 
 		context.repetition = nil
+		context.debuffed_repetition = nil
 		context.card_effects = nil
 		context.other_card = nil
 		j = j + (flags.calculated and 1 or #reps)

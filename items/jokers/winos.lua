@@ -290,10 +290,10 @@ table.insert(winj, {
 			return { func = function()
 				G.E_MANAGER:add_event(Event({
 					func = (function()
-						add_tag({ key = SMODS.poll_object({ type = 'Tag', seed = 'toga_win2000' }) })
-						card:juice_up(0.3, 0.4)
+						SMODS.create_tag({ key = SMODS.poll_object({ type = 'Tag', seed = 'toga_win2000' }), immediate = true, silent = true })
 						play_sound('generic1', 0.9 + math.random()*0.1, 0.8)
-						play_sound('holo1', 1.2 + math.random()*0.1, 0.4)
+                        play_sound('holo1', 1.2 + math.random()*0.1, 0.4)
+						card:juice_up(0.3, 0.4)
 						return true
 					end)
 				}))

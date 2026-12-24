@@ -1467,8 +1467,12 @@ table.insert(jokers, {
 table.insert(jokers, {
 	key = 'mmc',
 	loc_vars = function(self, info_queue, card)
-		info_queue[#info_queue + 1] = G.P_CENTERS.j_baseball
-		info_queue[#info_queue + 1] = G.P_CENTERS.j_riff_raff
+		if (G.P_CENTERS.j_baseball or {}).discovered then
+			info_queue[#info_queue + 1] = G.P_CENTERS.j_baseball
+		end
+		if (G.P_CENTERS.j_riff_raff or {}).discovered then
+			info_queue[#info_queue + 1] = G.P_CENTERS.j_riff_raff
+		end
 	end,
 	unlocked = true,
 	rarity = 1,
