@@ -12,7 +12,7 @@ table.insert(sj, {
 	end,
 	unlocked = true,
 	in_pool = function()
-		return togabalatro.config.ShowPower and not (next(SMODS.find_card('j_toga_supersonicthehedgehog') or next(SMODS.find_card('j_toga_hypersonicthehedgehog'))))
+		return togabalatro.config.ShowPower and not (next(SMODS.find_card('j_toga_supersonicthehedgehog')) or next(SMODS.find_card('j_toga_hypersonicthehedgehog')))
 	end,
 	discovered = true,
 	rarity = 3,

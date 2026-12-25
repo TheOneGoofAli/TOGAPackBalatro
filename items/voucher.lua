@@ -135,16 +135,25 @@ SMODS.Voucher{
 		togabalatro.handlimitchange(cardlimitavrg, true)
 		-- poker hand values.
 		local totallevel = 0
+		local avgbc, avgbm, avglc, avglm = 0, 0, 0, 0
 		for _, v in ipairs(G.handlist) do
 			totallevel = to_big(totallevel) + to_big(G.GAME.hands[v].level)
+			avgbc = to_big(avgbc) + to_big(G.GAME.hands[v].s_chips)
+			avgbm = to_big(avgbm) + to_big(G.GAME.hands[v].s_mult)
+			avglc = to_big(avglc) + to_big(G.GAME.hands[v].l_chips)
+			avglm = to_big(avglm) + to_big(G.GAME.hands[v].l_mult)
 		end
 		local averagelevel = math.ceil(to_big(totallevel) / #G.handlist)
 		for _, v in ipairs(G.handlist) do
 			local cmavg = (G.GAME.hands[v].mult or 1 + G.GAME.hands[v].chips or 1)/2
 			G.GAME.hands[v].level = math.max(to_big(0), to_big(averagelevel))
+			G.GAME.hands[v].s_chips = math.max(to_big(0), to_big(avgbc)/#G.handlist)
+			G.GAME.hands[v].s_mult = math.max(to_big(0), to_big(avgbm)/#G.handlist)
+			G.GAME.hands[v].l_chips = math.max(to_big(0), to_big(avglc)/#G.handlist)
+			G.GAME.hands[v].l_mult = math.max(to_big(0), to_big(avglm)/#G.handlist)
 			if G.GAME.hands[v].mult and G.GAME.hands[v].chips then
-				G.GAME.hands[v].mult = math.max(cmavg, to_big(1))
-				G.GAME.hands[v].chips = math.max(cmavg, to_big(0))
+				G.GAME.hands[v].mult = math.max(cmavg*averagelevel, to_big(1))
+				G.GAME.hands[v].chips = math.max(cmavg*averagelevel, to_big(0))
 			end
 		end
 		-- hands and discards

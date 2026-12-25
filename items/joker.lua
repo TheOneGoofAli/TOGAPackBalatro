@@ -1083,10 +1083,10 @@ table.insert(jokers, {
 	atlas = 'TOGAJokersMain',
 	pos = { x = 5, y = 4 },
 	cost = 6,
-	blueprint_compat = true,
+	blueprint_compat = false,
 	perishable_compat = false,
 	calculate = function(self, card, context)
-		if context.redeem_individual_voucher then
+		if context.redeem_individual_voucher and not context.blueprint and not context.retrigger_joker then
 			G.hand:change_size(1)
 			card.ability.extra.hsize = (card.ability.extra.hsize or -1) + 1
 			return { message = localize('k_upgrade_ex') }
