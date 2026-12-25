@@ -15,6 +15,6 @@ https://balatromods.miraheze.org/wiki/TOGA%27s_Stuff
 Uses Steamodded and a bit of Lovely patching.
 https://github.com/Steamodded/smods
 
-[Amulet](https://github.com/frostice482/amulet) (recommended) / [Talisman](https://github.com/MathIsFun0/Talisman) is an optional dependency for a bit of extra content.
+[Amulet](https://github.com/frostice482/amulet) is an optional dependency for a bit of extra content.
 
 For stacking consumables, [Overflow](https://github.com/lord-ruby/Overflow) is recommended over [Incantation](https://github.com/TheOneGoofAli/JensBalatroCollection/tree/main/Incantation) or Saturn.
