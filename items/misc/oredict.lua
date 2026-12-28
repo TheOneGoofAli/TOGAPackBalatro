@@ -63,11 +63,11 @@ togabalatro.oredict.alloys = {
 togabalatro.is_mineral = function(card, montus)
 	if not card then return false end
 	for k, v in pairs(togabalatro.oredict.minerals) do
-		if v and SMODS.has_enhancement(card, v) then return true end
+		if v and SMODS.has_enhancement(card, v) then return v end
 	end
 	if montus then
 		for k, v in pairs({ 'm_bonus', 'm_mult' }) do
-			if v and SMODS.has_enhancement(card, v) then return true end
+			if v and SMODS.has_enhancement(card, v) then return v end
 		end
 	end
 	return false
@@ -76,7 +76,7 @@ end
 togabalatro.is_alloy = function(card)
 	if not card then return false end
 	for k, v in pairs(togabalatro.oredict.alloys) do
-		if v and SMODS.has_enhancement(card, v) then return true end
+		if v and SMODS.has_enhancement(card, v) then return v end
 	end
 	return false
 end
@@ -101,11 +101,29 @@ end
 
 -- Smeltery should appear if at least 2 valid enhancements exist.
 togabalatro.furnace_inpool = function()
-	local count = 0
-	for k, v in pairs(G.playing_cards or {}) do
-		if togabalatro.is_mineral(v, true) then count = count + 1 end
+	local ismineralmode = G.GAME.toga_mineralrate and G.GAME.toga_mineralrate > 0
+	local pool = (togabalatro.oredict or {}).minerals or {}
+	local count, found = 0, {}
+	for _, v in pairs(G.playing_cards or {}) do
+		local enh = SMODS.get_enhancements(v)
+		for k, e in pairs(pool) do
+			if enh[e] and not found[e] then
+				found[e] = true
+				count = count + 1
+				break
+			end
+		end
+		if ismineralmode then
+			for k, e in pairs({ 'm_bonus', 'm_mult' }) do
+				if enh[e] and not found[e] then
+					found[e] = true
+					count = count + 1
+					break
+				end
+			end
+		end
+		if count >= 2 then return true end
 	end
-	if count >= 2 then return true end
 	return false
 end
 
