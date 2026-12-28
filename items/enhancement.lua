@@ -598,7 +598,7 @@ SMODS.Enhancement{
         badges[#badges+1] = create_badge(localize('toga_alloy'), HEX('884D4E'), G.C.WHITE, 1)
     end,
 	calculate = function(self, card, context)
-		if context.stay_flipped and context.from_area == G.play and G.deck then return { modify = { to_area = G.deck } } end
+		if context.stay_flipped and context.from_area == G.play and context.other_card == card and G.deck then return { modify = { to_area = G.deck } } end
 	end,
 	poweritem = true,
 	weight = 2,
